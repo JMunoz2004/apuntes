@@ -13,6 +13,7 @@ Código completo, bloque a bloque, para consultarlo a mano (también en https://
 | `07_estudiantes_arbol.ipynb` | Modelo concreto pedido: árbol de decisión |
 | `08_micromovilidad_elasticnet.ipynb` | ElasticNet con datos agregados por fecha |
 | `09_pinguinos_svm.ipynb` | SVM lineal |
+| `comentarios_informe.md` | Frases para el informe: comparar grupos, periodos, variables y modelos, hipótesis, impacto económico, calidad del dato y recomendaciones |
 | `errores_frecuentes.md` | Errores típicos de Jupyter, pandas, sklearn y Dash, y cómo arreglarlos |
 
 Orden de los bloques: celda 0 (instalar y reiniciar el kernel) → 1 calidad del dato y gráficos → 2 modelo → 3 dashboard → 4 cifras clave → 5 informe (se abre en el navegador; Ctrl+P → Guardar como PDF).
