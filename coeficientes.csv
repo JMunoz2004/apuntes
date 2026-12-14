@@ -1,0 +1,16 @@
+variable,coeficiente
+airport_congestion,1.2626184866815156
+prev_flight_delay_min,1.046526971899928
+weather_origin_Tormenta,0.7556257070395362
+origin_MAD,-0.7260824083477915
+origin_BCN,-0.5818863465141985
+weather_origin_Niebla,0.5558219163056685
+passengers,0.552728404664536
+airline_Atlántica Express,0.5037680066992932
+weather_origin_Nieve,0.4123936765826784
+crew_change,0.3527291774811524
+scheduled_turnaround_min,-0.30142260895020173
+scheduled_dep_hour,0.3006869443391656
+weather_origin_Lluvia,0.2901885188632227
+aircraft_age_years,0.2644449777179186
+seats,-0.24628910232197895
