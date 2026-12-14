@@ -9,6 +9,7 @@ Plantillas simples para el examen final de *Desarrollo de Aplicaciones para la V
 | `api.py` + `test_api.py` | API REST con Flask (`POST /predict`) |
 | `requirements.txt` + `Procfile` | Despliegue en Render |
 | `datos.csv` | Datos de ejemplo (vuelos) para probar todo |
+| `codigo_por_examen/` | Código completo por tipo de examen (hotel, recargas eléctricas, gimnasio, seguro médico, vivienda…) y guía de errores frecuentes |
 
 ## Cómo usarlo
 
