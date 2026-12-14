@@ -1,12 +1,12 @@
 # Errores frecuentes y cómo arreglarlos
 
-Las mismas explicaciones que da la pestaña «¿Te ha dado un error?» de la página de apuntes. Busca (Ctrl+F) una palabra del error que te sale.
+Busca (Ctrl+F) una palabra del error que te sale.
 
 ## Estás usando código de Colab en Jupyter
 
 **Qué pasa:** El código intenta usar `google.colab`, que solo existe en Google Colab.
 
-**Cómo se arregla:** En la página, cambia «Entorno» a **Jupyter**, vuelve a generar el código y pega de nuevo el bloque 1.
+**Cómo se arregla:** Usa la versión del código para Jupyter: cambia la carga del CSV por `pd.read_csv("fichero.csv")` con el fichero en la carpeta del notebook.
 
 ## Falta instalar la librería «X»
 
@@ -45,7 +45,7 @@ Después **Kernel → Restart Kernel** y ejecuta los bloques 1, 2 y 3. Si aun as
 
 **Qué pasa:** joblib intenta usar el comando `wmic` para contar los núcleos y Windows 11 ya no lo trae. Es solo un aviso: los resultados se calculan igual.
 
-**Cómo se arregla:** Pon al principio del primer bloque: `import os` y `os.environ["LOKY_MAX_CPU_COUNT"] = str(os.cpu_count())`. Reinicia el kernel. (El código nuevo de la página ya lo trae.)
+**Cómo se arregla:** Pon al principio del primer bloque: `import os` y `os.environ["LOKY_MAX_CPU_COUNT"] = str(os.cpu_count())`. Reinicia el kernel. (El código de los ejemplos ya lo trae.)
 
 ## Los gráficos de Plotly salen en blanco
 
@@ -69,7 +69,7 @@ Después **Kernel → Restart Kernel** y ejecuta los bloques 1, 2 y 3. Si aun as
 
 **Qué pasa:** El CSV no está en UTF-8 (típico de ficheros guardados con Excel en Windows).
 
-**Cómo se arregla:** Añade `encoding="latin-1"` a `pd.read_csv(...)`. El código de la página ya lo intenta automáticamente: comprueba que has pegado el bloque 1 completo.
+**Cómo se arregla:** Añade `encoding="latin-1"` a `pd.read_csv(...)`. El código de los ejemplos ya lo intenta automáticamente: comprueba que has pegado el bloque 1 completo.
 
 ## No puede leer el CSV (separador)
 
@@ -99,7 +99,7 @@ Después **Kernel → Restart Kernel** y ejecuta los bloques 1, 2 y 3. Si aun as
 
 **Qué pasa:** En clasificación, el código espera que el objetivo sea 0/1 y no lo es.
 
-**Cómo se arregla:** En la página, revisa «Clase positiva» y vuelve a generar el código; el bloque 1 crea la columna 0/1.
+**Cómo se arregla:** Revisa qué valor es la clase positiva: el bloque 1 crea la columna 0/1 comparando con ese valor.
 
 ## «X» no tiene «X»
 
@@ -117,7 +117,7 @@ Después **Kernel → Restart Kernel** y ejecuta los bloques 1, 2 y 3. Si aun as
 
 **Qué pasa:** Los modelos de scikit-learn no aceptan valores vacíos.
 
-**Cómo se arregla:** Antes del modelo usa `datos_modelo = datos_modelo.dropna()` (el código de la página ya lo hace: comprueba que no has cambiado las listas de variables) o rellena con `fillna(df[col].median())`.
+**Cómo se arregla:** Antes del modelo usa `datos_modelo = datos_modelo.dropna()` (el código de los ejemplos ya lo hace: comprueba que no has cambiado las listas de variables) o rellena con `fillna(df[col].median())`.
 
 ## Operación entre texto y números
 
@@ -129,7 +129,7 @@ Después **Kernel → Restart Kernel** y ejecuta los bloques 1, 2 y 3. Si aun as
 
 **Qué pasa:** Has usado un modelo de clasificación con una variable numérica continua.
 
-**Cómo se arregla:** En la página, cambia «Tipo de problema» a **Regresión**, o elige una variable objetivo con pocas clases.
+**Cómo se arregla:** Si el objetivo es numérico continuo, usa un modelo de regresión, o elige una variable objetivo con pocas clases.
 
 ## Una clase tiene muy pocos casos
 
@@ -141,13 +141,13 @@ Después **Kernel → Restart Kernel** y ejecuta los bloques 1, 2 y 3. Si aun as
 
 **Qué pasa:** Todos los registros tienen el mismo valor de la variable objetivo, así que no hay nada que clasificar.
 
-**Cómo se arregla:** En la página, revisa la «Clase positiva» (debe ser uno de los valores reales) y vuelve a generar.
+**Cómo se arregla:** Revisa la clase positiva: debe ser uno de los valores reales de la columna.
 
 ## X e y tienen distinto número de filas
 
 **Qué pasa:** Se han quitado filas de X (por ejemplo con dropna) pero no de y, o al revés.
 
-**Cómo se arregla:** Crea X e y a partir del mismo DataFrame ya limpio (`datos_modelo`), como hace el código de la página.
+**Cómo se arregla:** Crea X e y a partir del mismo DataFrame ya limpio (`datos_modelo`), como hace el código de los ejemplos.
 
 ## El modelo espera una tabla y recibe una sola columna
 
@@ -171,7 +171,7 @@ Después **Kernel → Restart Kernel** y ejecuta los bloques 1, 2 y 3. Si aun as
 
 **Qué pasa:** `pd.qcut` no puede hacer los tramos porque hay muchos valores repetidos.
 
-**Cómo se arregla:** Añade `duplicates="drop"` a `pd.qcut(...)` o usa `.rank(method="first")` como en el código de la página.
+**Cómo se arregla:** Añade `duplicates="drop"` a `pd.qcut(...)` o usa `.rank(method="first")` como en el código de los ejemplos.
 
 ## Aviso de pandas (no es grave)
 
@@ -183,7 +183,7 @@ Después **Kernel → Restart Kernel** y ejecuta los bloques 1, 2 y 3. Si aun as
 
 **Qué pasa:** Una función va a cambiar en una versión futura de la librería. Ahora funciona igual.
 
-**Cómo se arregla:** Puedes ignorarlo. El código de la página ya silencia los avisos con `warnings.filterwarnings("ignore")`.
+**Cómo se arregla:** Puedes ignorarlo. El código de los ejemplos ya silencia los avisos con `warnings.filterwarnings("ignore")`.
 
 ## Falta memoria
 
@@ -225,7 +225,7 @@ Después **Kernel → Restart Kernel** y ejecuta los bloques 1, 2 y 3. Si aun as
 
 **Qué pasa:** Al pegar el código se ha movido la sangría (los espacios del principio de las líneas).
 
-**Cómo se arregla:** Borra la celda y pega el bloque entero de nuevo con el botón «Copiar» de la página, sin modificar los espacios.
+**Cómo se arregla:** Borra la celda y pega el bloque entero de nuevo con el botón «Copiar», sin modificar los espacios.
 
 ## Error de sintaxis
 

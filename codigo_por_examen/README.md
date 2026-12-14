@@ -1,6 +1,6 @@
 # Código por tipo de examen
 
-Código completo, bloque a bloque, tal como lo da la página de apuntes (https://jmunoz2004.github.io/asistente-davd/), para poder consultarlo a mano. Cada notebook se lee directamente en GitHub.
+Código completo, bloque a bloque, para consultarlo a mano (también en https://jmunoz2004.github.io/apuntes/). Cada notebook se lee directamente en GitHub.
 
 | Notebook | Qué enseña |
 |---|---|
@@ -17,4 +17,4 @@ Código completo, bloque a bloque, tal como lo da la página de apuntes (https:/
 
 Orden de los bloques: celda 0 (instalar y reiniciar el kernel) → 1 calidad del dato y gráficos → 2 modelo → 3 dashboard → 4 cifras clave → 5 informe (se abre en el navegador; Ctrl+P → Guardar como PDF).
 
-Para usarlo con otros datos, lo más fácil es generar el código en la página; si no, cambia en el bloque 1 el nombre del CSV y en los bloques el nombre de las columnas.
+Para usarlo con otros datos, cambia en el bloque 1 el nombre del CSV y en los bloques el nombre de las columnas.
