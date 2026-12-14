@@ -1,0 +1,9 @@
+pandas
+numpy
+plotly
+dash
+scikit-learn
+flask
+joblib
+requests
+gunicorn
