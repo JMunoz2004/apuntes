@@ -1,5 +1,7 @@
 # Apuntes DAVD
 
+Página: https://jmunoz2004.github.io/apuntes/ (genera el código a partir del enunciado y el CSV) · Código por tipo de examen: https://jmunoz2004.github.io/apuntes/codigo.html
+
 Plantillas simples para el examen final de *Desarrollo de Aplicaciones para la Visualización de Datos*.
 
 | Archivo | Para qué sirve |

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apuntes de código — DAVD</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --line:#e3e3e6; --bg:#fafafa; --card:#fff; --acc:#1f5fa8; --acc-soft:#e8f0fa; --warn:#a35a00; --warn-soft:#fff4e5; --ok:#1d7a32; --ok-soft:#eaf7ee; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--fg); background:var(--bg); line-height:1.45; }
+  header { padding:22px 32px 14px; border-bottom:1px solid var(--line); background:var(--card); }
+  header h1 { margin:0; font-size:22px; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:14px; }
+  nav { display:flex; gap:8px; margin-top:12px; }
+  nav button { background:#fff; color:var(--acc); border:1px solid var(--line); }
+  nav button.active { background:var(--acc); color:#fff; border-color:var(--acc); }
+  main { max-width:1180px; margin:0 auto; padding:20px 24px 80px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:18px; }
+  h2 { font-size:17px; margin:0 0 12px; }
+  h2 .n { display:inline-block; width:24px; height:24px; border-radius:50%; background:var(--acc); color:#fff; text-align:center; font-size:13px; line-height:24px; margin-right:8px; }
+  textarea { width:100%; min-height:160px; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; padding:10px; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+  .row { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
+  .field { display:flex; flex-direction:column; gap:4px; min-width:190px; }
+  .field > label { font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+  select, input[type=text], input[type=number] { padding:7px 8px; border:1px solid var(--line); border-radius:6px; font-size:14px; background:#fff; }
+  button { background:var(--acc); color:#fff; border:0; border-radius:7px; padding:9px 16px; font-size:14px; font-weight:600; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--acc); border:1px solid var(--acc); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .chip { background:var(--acc-soft); color:var(--acc); border-radius:20px; padding:3px 10px; font-size:12.5px; }
+  .chip.warn { background:var(--warn-soft); color:var(--warn); }
+  .checks { display:flex; flex-wrap:wrap; gap:4px 14px; max-height:150px; overflow:auto; border:1px solid var(--line); border-radius:6px; padding:8px 10px; font-size:13.5px; min-width:260px; max-width:560px; }
+  .checks label { white-space:nowrap; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); }
+  th { font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; position:sticky; top:0; background:#fff; }
+  .tablewrap { max-height:360px; overflow:auto; border:1px solid var(--line); border-radius:8px; margin-top:12px; }
+  .kind { font-size:11.5px; padding:1px 7px; border-radius:10px; background:#eee; }
+  .kind.num { background:#e7f2ff; } .kind.cat { background:#eaf7ea; } .kind.bin { background:#f3ecff; } .kind.date { background:#fff2df; }
+  .kind.id, .kind.text, .kind.const, .kind.empty { background:#f1f1f1; color:#888; }
+  .block { border:1px solid var(--line); border-radius:9px; margin-top:14px; overflow:hidden; }
+  .block-head { display:flex; justify-content:space-between; align-items:center; padding:9px 12px; background:#f5f6f8; border-bottom:1px solid var(--line); }
+  .block-head b { font-size:14px; }
+  pre { margin:0; padding:12px 14px; max-height:420px; overflow:auto; font: 12.5px/1.45 ui-monospace, Menlo, Consolas, monospace; background:#fbfbfc; white-space:pre; }
+  .muted { color:var(--muted); font-size:13px; }
+  .hidden { display:none !important; }
+  .steps li { margin-bottom:4px; }
+  .note { background:var(--warn-soft); border-left:3px solid var(--warn); padding:8px 12px; border-radius:6px; font-size:13px; margin-top:10px; }
+  .exp { border:1px solid var(--line); border-radius:9px; padding:12px 14px; margin-top:12px; background:#fff; }
+  .exp h3 { margin:0 0 6px; font-size:15px; }
+  .exp.grave h3 { color:#a3201b; } .exp.leve h3 { color:var(--ok); }
+  .exp p { margin:4px 0; font-size:14px; }
+  code { background:#f1f2f4; padding:1px 5px; border-radius:4px; font-size:12.5px; }
+  a.navlink { display:inline-block; padding:8px 14px; border:1px solid var(--line); border-radius:6px; color:var(--acc); text-decoration:none; font-size:14px; background:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Apuntes de código — DAVD</h1>
+  <p>Apuntes del código de la asignatura, por Javier Muñoz Magro. Funciona entero en el navegador: no usa ninguna IA ni envía datos a ningún servidor. <span style="color:#1d7a32">Versión 14/12 · 8</span></p>
+  <nav><button id="tabGen" class="active">Generar código</button><button id="tabErr">¿Te ha dado un error?</button><a class="navlink" href="codigo.html">Código por tipo de examen</a></nav>
+</header>
+<main>
+<div id="vistaGen">
+
+<section>
+  <h2><span class="n">1</span>Enunciado y datos</h2>
+  <textarea id="enunciado" placeholder="Pega aquí el enunciado completo del examen…"></textarea>
+  <div class="row" style="margin-top:12px; align-items:flex-end">
+    <div class="field"><label>Fichero de datos (CSV, TXT o Excel)</label><input type="file" id="csv" accept=".csv,.txt,.tsv,.xlsx,.xls"></div>
+    <button id="btnAnalizar" disabled>Analizar</button>
+    <span id="estado" class="muted"></span>
+  </div>
+  <div id="detecciones" class="chips"></div>
+</section>
+
+<section id="secDatos" class="hidden">
+  <h2><span class="n">2</span>Lectura de los datos</h2>
+  <div id="resumenDatos" class="muted"></div>
+  <div class="tablewrap"><table id="tablaCols"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulos</th><th>Valores únicos</th><th>Corr. con objetivo</th><th>Excluir del modelo</th></tr></thead><tbody></tbody></table></div>
+  <p class="muted">Marca en «Excluir del modelo» las variables que serían fuga de información (derivadas del objetivo o que son consecuencia de él). Las que tienen una correlación |r| &gt; 0,9 con el objetivo vienen marcadas.</p>
+</section>
+
+<section id="secConfig" class="hidden">
+  <h2><span class="n">3</span>Configuración</h2>
+  <div class="row">
+    <div class="field"><label>Variable objetivo (la del modelo)</label><select id="target"></select></div>
+    <div class="field"><label>Tipo de problema</label><select id="task"><option value="regresion">Regresión</option><option value="clasificacion">Clasificación</option><option value="none">Sin modelo</option></select></div>
+    <div class="field" id="fPositive"><label>Clase positiva</label><select id="positive"></select></div>
+    <div class="field"><label>Modelos</label><div class="checks" id="modelos"></div></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div class="field"><label>Otras variables de interés</label><div class="checks" id="focus"></div><span class="muted">Las que nombra el enunciado vienen marcadas. Cada una tiene sus propios gráficos.</span></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div class="field"><label>Columna de fecha</label><select id="dateCol"></select></div>
+    <div class="field"><label>Usar datos desde (AAAA-MM-DD)</label><input type="text" id="dateFrom" placeholder="opcional"></div>
+    <div class="field"><label>Variable de grupo</label><select id="groupCol"></select></div>
+    <div class="field"><label>Segunda variable para comparar</label><select id="group2Col"></select></div>
+    <div class="field"><label>Mín. gráficos / dashboard</label><span><input type="number" id="nViz" min="1" max="20" style="width:64px"> / <input type="number" id="nDash" min="4" max="6" style="width:64px"></span></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div class="field"><label><input type="checkbox" id="aggregate"> Modelo agregado por fecha</label><span class="muted">«a nivel agregado, no por barrio»</span></div>
+    <div class="field"><label><input type="checkbox" id="clustering"> Clusterización</label><span class="muted">k = <input type="number" id="k" value="4" min="2" max="8" style="width:60px"></span></div>
+    <div class="field"><label><input type="checkbox" id="quality" checked> Calidad del dato</label><span class="muted">nulos, valores imposibles y outliers</span></div>
+    <div class="field"><label><input type="checkbox" id="api"> Bonus: API REST con Flask</label><span class="muted">endpoint /predict con el mejor modelo</span></div>
+    <div class="field"><label>Entorno</label><select id="env"><option value="jupyter">Jupyter</option><option value="colab">Google Colab</option></select></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div class="field"><label>Variables derivadas que se crearán</label><div class="checks" id="derived"></div></div>
+  </div>
+  <div id="avisoConfig"></div>
+  <div style="margin-top:16px"><button id="btnGenerar">Generar código</button></div>
+</section>
+
+<section id="secCodigo" class="hidden">
+  <h2><span class="n">4</span>Código para el notebook</h2>
+  <ol class="steps muted">
+    <li id="pasoCsv"></li>
+    <li>Pega cada bloque en una celda <b>en este orden</b> y ejecútalas. La celda 0 primero (si instala algo, reinicia el kernel después).</li>
+    <li>Si algo falla, copia el error y pégalo en la pestaña «¿Te ha dado un error?». Si los gráficos salen <b>en blanco</b>, escribe «gráficos en blanco» en esa pestaña.</li>
+  </ol>
+  <div id="bloques"></div>
+</section>
+
+<section id="secInforme" class="hidden">
+  <h2><span class="n">5</span>Esquema del informe</h2>
+  <p class="muted"><b>El informe se monta solo:</b> ejecuta el bloque «Informe» al final (después del dashboard). Se abre en el navegador con tus gráficos, las cifras y las frases ya escritas. Ahí haces clic en cualquier texto para cambiarlo, pegas la captura del dashboard (Win + Shift + S y luego Ctrl + V en el recuadro), quitas los gráficos que sobren y lo guardas con Ctrl + P → Guardar como PDF. Este esquema es solo una guía de lo que debe tener.</p>
+  <div class="block"><div class="block-head"><b>Esquema</b><button class="secondary" data-copy="informeTxt">Copiar</button></div><pre id="informeTxt"></pre></div>
+</section>
+</div>
+
+<div id="vistaErr" class="hidden">
+<section>
+  <h2>¿Te ha dado un error?</h2>
+  <p class="muted">Copia el error completo de Jupyter (desde la primera línea roja hasta el final) y pégalo aquí.</p>
+  <textarea id="errorTxt" placeholder="Pega aquí el error…"></textarea>
+  <div style="margin-top:12px"><button id="btnExplicar">Explicar el error</button></div>
+  <div id="explicacion"></div>
+</section>
+</div>
+</main>
+<script src="xlsx.full.min.js"></script>
+<script src="generator.js?v=20261214h"></script>
+<script src="errores.js?v=20261214h"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let prof = null, enun = null, sug = null, csvText = null, fileName = null;
+
+  // pestañas
+  $("tabGen").onclick = () => { $("vistaGen").classList.remove("hidden"); $("vistaErr").classList.add("hidden"); $("tabGen").classList.add("active"); $("tabErr").classList.remove("active"); };
+  $("tabErr").onclick = () => { $("vistaErr").classList.remove("hidden"); $("vistaGen").classList.add("hidden"); $("tabErr").classList.add("active"); $("tabGen").classList.remove("active"); };
+
+  $("csv").addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    fileName = f.name;
+    $("estado").textContent = "Leyendo " + f.name + "…";
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        if (/\.xlsx?$/i.test(f.name)) {
+          // Excel: se lee la primera hoja con la librería local (sin conexión) y se pasa a CSV
+          const libro = XLSX.read(new Uint8Array(r.result), { type: "array", cellDates: true, dateNF: "yyyy-mm-dd hh:mm" });
+          const hoja = libro.Sheets[libro.SheetNames[0]];
+          csvText = XLSX.utils.sheet_to_csv(hoja, { FS: ",", RS: "\n", blankrows: false, dateNF: "yyyy-mm-dd hh:mm" });
+          if (libro.SheetNames.length > 1) $("estado").textContent = "Uso la primera hoja («" + libro.SheetNames[0] + "»). ";
+        } else csvText = DAVD.decodeBytes(new Uint8Array(r.result));
+      } catch (err) { $("estado").textContent = "No he podido leer " + f.name + ": " + err.message; return; }
+      $("estado").textContent = ($("estado").textContent.startsWith("Uso") ? $("estado").textContent : "") + f.name + " cargado (" + (f.size / 1e6).toFixed(1) + " MB)";
+      $("btnAnalizar").disabled = false;
+    };
+    r.readAsArrayBuffer(f);
+  });
+
+  function opt(sel, values, value, emptyLabel) {
+    sel.innerHTML = "";
+    if (emptyLabel !== undefined) { const o = document.createElement("option"); o.value = ""; o.textContent = emptyLabel; sel.appendChild(o); }
+    values.forEach((v) => { const o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+    sel.value = value == null ? "" : value;
+  }
+  function checks(cont, items, checked, cls) {
+    cont.innerHTML = items.length ? items.map(([v, l]) => `<label><input type="checkbox" class="${cls}" value="${esc(v)}" ${checked.includes(v) ? "checked" : ""}> ${esc(l)}</label>`).join("") : '<span class="muted">—</span>';
+  }
+  const checkedOf = (cls) => [...document.querySelectorAll("." + cls + ":checked")].map((e) => e.value);
+
+  $("btnAnalizar").addEventListener("click", () => {
+    $("estado").textContent = "Analizando…";
+    setTimeout(() => {
+      try {
+        prof = DAVD.profile(csvText, fileName);
+      } catch (err) { $("estado").textContent = "No se ha podido leer el CSV: " + err.message; return; }
+      enun = DAVD.parseEnunciado($("enunciado").value, prof);
+      sug = DAVD.suggest(prof, enun);
+      const modelTxt = { concreto: "pide " + (enun.models.map((m) => DAVD.MODEL_INFO[m].nombre).join(" + ") || "un modelo concreto") + " → solo ese", eleccion: "a elegir entre clasificación y regresión", dos: "modelo no concreto → 2 modelos para comparar", ninguno: "no pide modelo" }[enun.model];
+      const c = [["Modelo: " + modelTxt], ["Mín. " + enun.nViz + " gráficos"], ["Dashboard: " + enun.nDash + " visualizaciones"]];
+      if (sug.target) c.push(["Objetivo: " + sug.target]);
+      if (enun.mentioned.length) c.push(["Variables nombradas: " + enun.mentioned.slice(0, 8).join(", ") + (enun.mentioned.length > 8 ? "…" : "")]);
+      if (enun.clustering) c.push(["Pide clusterización"]);
+      if (enun.aggregate) c.push(["Modelo agregado por fecha"]);
+      if (enun.plantilla) c.push(["Hay plantilla .docx"]);
+      if (enun.leak.length) c.push(["Fuga de información indicada: " + enun.leak.filter((x) => x !== sug.target).join(", ")]);
+      if (enun.derived.length) c.push(["Variables a construir: " + enun.derived.join(", ")]);
+      if (enun.api) c.push(["Bonus: API en Flask"]);
+      if (enun.modeloOpcional) c.push(["El modelo parece opcional (recomendado hacerlo)", true]);
+      if (!$("enunciado").value.trim()) c.push(["No has pegado el enunciado", true]);
+      $("detecciones").innerHTML = c.map(([t, w]) => `<span class="chip${w ? " warn" : ""}">${esc(t)}</span>`).join("");
+      fillConfig();
+      renderTable();
+      $("secDatos").classList.remove("hidden");
+      $("secConfig").classList.remove("hidden");
+      $("estado").textContent = prof.nrows.toLocaleString("es-ES") + " filas · " + prof.columns.length + " columnas";
+    }, 30);
+  });
+
+  function usable(c) { return !["id", "text", "const", "empty"].includes(c.kind); }
+
+  function fillConfig() {
+    opt($("target"), prof.columns.filter(usable).map((c) => c.name), sug.target, "(sin objetivo)");
+    $("task").value = sug.task || "none";
+    fillPositive();
+    fillModels(sug.models);
+    fillFocus(sug.focus);
+    opt($("dateCol"), prof.columns.filter((c) => c.kind === "date").map((c) => c.name), sug.dateCol, "(ninguna)");
+    opt($("groupCol"), prof.columns.filter((c) => c.kind === "cat" || (c.kind === "bin" && !c.numeric) || (c.numeric && c.kind === "num" && c.nunique <= 60 && c.nunique >= 3)).map((c) => c.name), sug.groupCol, "(ninguna)");
+    opt($("group2Col"), prof.columns.filter((c) => c.kind === "cat" && c.nunique >= 2 && c.nunique <= 15).map((c) => c.name), sug.group2, "(ninguna)");
+    $("aggregate").checked = sug.aggregate;
+    $("api").checked = !!sug.api;
+    $("quality").checked = true;
+    checks($("derived"), (sug.derived || []).map((d) => [d, d]), sug.derived || [], "der");
+    $("clustering").checked = sug.clustering;
+    $("nViz").value = sug.nViz; $("nDash").value = Math.min(6, Math.max(4, sug.nDash));
+    $("dateFrom").value = "";
+  }
+
+  function fillModels(selected) {
+    const isClf = $("task").value === "clasificacion";
+    const list = isClf ? ["logistica", "rf", "arbol", "svc"] : ["lineal", "rf", "arbol", "elasticnet"];
+    if ($("task").value === "none") { checks($("modelos"), [], [], "mod"); return; }
+    checks($("modelos"), list.map((m) => [m, DAVD.MODEL_INFO[m].nombre]), selected, "mod");
+  }
+  function fillFocus(selected) {
+    const t = $("target").value;
+    const items = prof.columns.filter((c) => c.numeric && (c.kind === "num" || c.kind === "bin") && c.name !== t).map((c) => [c.name, c.name]);
+    checks($("focus"), items, selected || [], "foc");
+  }
+
+  function fillPositive() {
+    const t = prof.columns.find((c) => c.name === $("target").value);
+    const isClf = $("task").value === "clasificacion";
+    $("fPositive").style.display = isClf ? "" : "none";
+    if (t && isClf) opt($("positive"), t.top.slice(0, 30), DAVD.defaultPositive(t));
+  }
+
+  function renderTable() {
+    const t = $("target").value;
+    const task = $("task").value;
+    const pos = task === "clasificacion" ? $("positive").value : null;
+    const corr = t ? DAVD.correlations(prof, t, pos) : {};
+    const autoEx = new Set(t && task !== "none" ? DAVD.leakage(prof, t, task, pos, enun && enun.leak) : []);
+    if (t && task !== "none" && sug && sug.target === t) (sug.exclude || []).forEach((n) => autoEx.add(n));
+    const body = $("tablaCols").querySelector("tbody");
+    const nombres = { num: "numérica", cat: "categórica", bin: "binaria", date: "fecha", id: "identificador", text: "texto", const: "constante", empty: "vacía" };
+    body.innerHTML = prof.columns.map((c) => {
+      const r = corr[c.name];
+      const canEx = c.name !== t && usable(c) && c.kind !== "date";
+      return `<tr><td>${esc(c.name)}</td><td><span class="kind ${c.kind}">${nombres[c.kind]}</span></td>
+        <td>${c.nulls ? c.nulls.toLocaleString("es-ES") : ""}</td><td>${c.nunique.toLocaleString("es-ES")}</td>
+        <td>${r === undefined ? "" : (Math.abs(r) > 0.9 ? "<b style='color:#a35a00'>" + r.toFixed(2) + "</b>" : r.toFixed(2))}</td>
+        <td>${canEx ? `<input type="checkbox" class="ex" value="${esc(c.name)}" ${autoEx.has(c.name) ? "checked" : ""}>` : ""}</td></tr>`;
+    }).join("");
+    const ign = prof.columns.filter((c) => !usable(c)).map((c) => c.name);
+    const nul = prof.columns.filter((c) => c.nulls > 0).map((c) => `${c.name} (${c.nulls})`);
+    $("resumenDatos").innerHTML = `<b>${prof.nrows.toLocaleString("es-ES")}</b> filas y <b>${prof.columns.length}</b> columnas. Separador «${prof.sep === "\t" ? "tab" : esc(prof.sep)}»${prof.decimal === "," ? ", decimales con coma" : ""}. ` +
+      (nul.length ? `Columnas con nulos: ${esc(nul.join(", "))}. ` : "Sin nulos. ") +
+      (ign.length ? `Se ignoran (identificadores, texto libre o constantes): ${esc(ign.join(", "))}.` : "");
+  }
+
+  $("target").addEventListener("change", () => {
+    const t = prof.columns.find((c) => c.name === $("target").value);
+    if (!t) $("task").value = "none";
+    else if (!t.numeric || t.kind === "bin") $("task").value = "clasificacion";
+    else $("task").value = "regresion";
+    fillPositive();
+    fillModels(DAVD.modelsFor($("task").value, enun));
+    fillFocus(checkedOf("foc").filter((f) => f !== $("target").value));
+    renderTable();
+  });
+  $("task").addEventListener("change", () => {
+    const t = prof.columns.find((c) => c.name === $("target").value);
+    if (t && $("task").value === "regresion" && !t.numeric) { $("task").value = "clasificacion"; }
+    fillPositive(); fillModels(DAVD.modelsFor($("task").value, enun)); renderTable();
+  });
+  $("positive").addEventListener("change", renderTable);
+
+  $("btnGenerar").addEventListener("click", () => {
+    $("avisoConfig").innerHTML = "";
+    const target = $("target").value || null;
+    const task = target ? $("task").value : "none";
+    const models = task === "none" ? [] : checkedOf("mod");
+    const exclude = checkedOf("ex");
+    const o = { target, task, models, positive: task === "clasificacion" ? $("positive").value : null, dateCol: $("dateCol").value || null,
+      dateFrom: $("dateFrom").value.trim(), groupCol: $("groupCol").value || null, group2: $("group2Col").value || null, hipotesis: enun ? enun.hipotesis : null, formulas: enun ? enun.formulas : [], ageName: enun ? enun.ageName : null, penalty: enun ? enun.penalty : null, requests: !!(enun && enun.requests), leakCheck: !!(enun && ((enun.leak && enun.leak.length) || enun.targetInferido)), extraction: enun ? enun.extraction : null, exclude, focus: checkedOf("foc"), focusCats: sug.focusCats,
+      aggregate: $("aggregate").checked && !!$("dateCol").value, clustering: $("clustering").checked, k: parseInt($("k").value) || 4,
+      nViz: parseInt($("nViz").value) || 6, nDash: parseInt($("nDash").value) || 4, env: $("env").value,
+      derived: checkedOf("der"), quality: $("quality").checked, api: $("api").checked, preguntas: (enun && enun.preguntas) || [] };
+    if (target && task !== "none" && !models.length) { $("avisoConfig").innerHTML = '<div class="note">Marca al menos un modelo, o elige «Sin modelo».</div>'; return; }
+    const featCount = prof.columns.filter((c) => usable(c) && c.kind !== "date" && c.name !== target && !exclude.includes(c.name)).length;
+    if (target && models.length && featCount === 0) { $("avisoConfig").innerHTML = '<div class="note">No quedan variables para el modelo: desmarca alguna en «Excluir del modelo».</div>'; return; }
+    let blocks;
+    try { blocks = DAVD.generate(prof, o); }
+    catch (err) { $("avisoConfig").innerHTML = '<div class="note">No se ha podido generar el código: ' + esc(err.message) + "</div>"; return; }
+    const cont = $("bloques");
+    cont.innerHTML = "";
+    const jup = o.env !== "colab";
+    $("pasoCsv").innerHTML = jup
+      ? "Pon <b>" + esc(prof.fileName) + "</b> en la misma carpeta que el notebook (o en una subcarpeta). Si no lo encuentra, el error te dice la carpeta exacta."
+      : "Sube el CSV a Colab (icono de la carpeta). Si no lo encuentra, el código te mostrará un botón para subirlo.";
+    const all = [{ id: "p0", title: "Celda 0 — instalar librerías (ejecútala sola, la primera)",
+      code: jup ? "%pip uninstall -y dash dash-renderer dash-core-components dash-html-components dash-table -q\n%pip install dash==2.18.2 -U plotly nbformat -q\n# después: Kernel → Restart Kernel y sigue con el bloque 1" : "!pip install dash -q" }].concat(blocks);
+    all.forEach((b) => {
+      const d = document.createElement("div");
+      d.className = "block";
+      d.innerHTML = `<div class="block-head"><b>${esc(b.title)}${b.nFigs ? ` · ${b.nFigs} gráficos` : ""}</b><button class="secondary" data-copy="code_${b.id}">Copiar</button></div><pre id="code_${b.id}"></pre>`;
+      cont.appendChild(d);
+      $("code_" + b.id).textContent = b.code;
+    });
+    if (blocks[0].nFigs < o.nViz) cont.insertAdjacentHTML("afterbegin", `<div class="note">El enunciado pide al menos ${o.nViz} gráficos y el bloque 1 genera ${blocks[0].nFigs}: marca más variables de interés o activa la clusterización.</div>`);
+    $("informeTxt").textContent = DAVD.reportOutline(prof, o, enun, blocks);
+    $("secCodigo").classList.remove("hidden");
+    $("secInforme").classList.remove("hidden");
+    $("secCodigo").scrollIntoView({ behavior: "smooth" });
+  });
+
+  // explicador de errores
+  $("btnExplicar").addEventListener("click", () => {
+    const r = DAVD_ERRORES.explicar($("errorTxt").value);
+    const md = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    let html = "";
+    if (r.ultima) html += `<p class="muted" style="margin-top:12px">Error detectado: <code>${esc(r.ultima.slice(0, 220))}</code>${r.linea ? `<br>Línea donde falla: <code>${esc(r.linea.trim().slice(0, 200))}</code>` : ""}</p>`;
+    if (r.reconocido) {
+      r.explicaciones.forEach((e) => {
+        const leve = /no es grave/.test(e.titulo);
+        html += `<div class="exp ${leve ? "leve" : "grave"}"><h3>${md(e.titulo)}</h3><p><b>Qué pasa:</b> ${md(e.que)}</p><p><b>Cómo arreglarlo:</b> ${md(e.arreglo)}</p></div>`;
+      });
+    } else {
+      html += `<div class="exp grave"><h3>No reconozco este error</h3><p>Pasos generales: (1) ejecuta todas las celdas en orden con <b>Kernel → Restart & Run All</b>; (2) mira la línea marcada con <code>----&gt;</code>: ahí está el fallo; (3) la última línea del error dice el tipo (KeyError, ValueError…) y el motivo; (4) comprueba con <code>print(df.columns.tolist())</code> y <code>df.dtypes</code> que las columnas y tipos son los que espera el código.</p></div>`;
+    }
+    $("explicacion").innerHTML = html;
+  });
+
+  document.addEventListener("click", (e) => {
+    const id = e.target.dataset && e.target.dataset.copy;
+    if (!id) return;
+    const txt = $(id).textContent;
+    const done = () => { const old = e.target.textContent; e.target.textContent = "¡Copiado!"; setTimeout(() => (e.target.textContent = old), 1400); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done);
+    else { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
+  });
+})();
+</script>
+</body>
+</html>
